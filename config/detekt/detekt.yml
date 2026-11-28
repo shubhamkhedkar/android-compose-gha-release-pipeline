@@ -1,0 +1,35 @@
+---
+# Overrides on top of detekt's default rule set (buildUponDefaultConfig = true).
+config:
+  validation: true
+  warningsAsErrors: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - Composable
+
+complexity:
+  LongParameterList:
+    ignoreAnnotated:
+      - Composable
+  LongMethod:
+    ignoreAnnotated:
+      - Composable
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated:
+      - Composable
+      - Preview
+    excludes:
+      - "**/test/**"
+      - "**/ui/theme/**"
+      - "**/SampleCatalog*"
+      - "**/RentalItem.kt"
+      - "**/QuoteCalculator.kt"
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - Preview

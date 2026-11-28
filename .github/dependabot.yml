@@ -1,0 +1,27 @@
+---
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    groups:
+      androidx-compose:
+        patterns: ["androidx.compose*", "androidx.activity*", "androidx.lifecycle*"]
+      kotlin-and-agp:
+        patterns: ["org.jetbrains.kotlin*", "com.android*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kolkata
+    groups:
+      actions:
+        patterns: ["*"]

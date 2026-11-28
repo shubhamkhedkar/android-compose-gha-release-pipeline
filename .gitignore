@@ -1,0 +1,22 @@
+# Gradle / IDE
+.gradle/
+**/build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material must never be committed (CI restores it from secrets)
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+play-service-account*.json
+google-services.json
+
+# OS
+.DS_Store

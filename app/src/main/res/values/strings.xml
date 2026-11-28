@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rentwise</string>
+    <string name="title_quote">Rental quote</string>
+    <string name="label_item">Jewellery piece</string>
+    <string name="label_days">Rental days</string>
+    <string name="label_quantity">Quantity</string>
+    <string name="action_decrease">Decrease %1$s</string>
+    <string name="action_increase">Increase %1$s</string>
+    <string name="row_rental">Rental charge</string>
+    <string name="row_discount">Duration discount</string>
+    <string name="row_tax">GST (18%)</string>
+    <string name="row_deposit">Refundable deposit</string>
+    <string name="row_payable">Payable at pickup</string>
+    <string name="per_day">%1$s / day · deposit %2$s</string>
+    <string name="error_days">Choose between 1 and 30 days.</string>
+    <string name="error_quantity">Choose between 1 and 5 pieces.</string>
+    <string name="error_dates">Return date is before pickup.</string>
+</resources>
