@@ -55,7 +55,7 @@ flowchart LR
 | App | Kotlin 2.3, Jetpack Compose (BOM 2026.11.01, Material 3), single-activity, `StateFlow` ViewModel, edge-to-edge, adaptive vector icon |
 | Modules | `:core` pure JVM pricing domain (explicit API mode, no Android dependency) and `:app` Android application |
 | Build | Android Gradle Plugin 9.5 (built-in Kotlin), Gradle 9.9.3 wrapper pinned by SHA-256, configuration cache + build cache, compileSdk 37.1, targetSdk 36, minSdk 26 |
-| Dependency pinning | Gradle version catalog (`gradle/libs.versions.toml`), **dependency verification** with SHA-256 for all 448 resolved components (`gradle/verification-metadata.xml`), Dependabot for Gradle and Actions |
+| Dependency pinning | Gradle version catalog (`gradle/libs.versions.toml`), **dependency verification** with SHA-256 for all 448 resolved components (`gradle/verification-metadata.xml`), Dependabot config for Gradle and Actions ready in `docs/dependabot.example.yml` |
 | Code quality | ktlint 1.8 (official style), detekt 1.23 with warnings-as-errors, Android lint on both modules with `warningsAsErrors` and SARIF output |
 | Tests | 27 JVM unit tests (domain + ViewModel), Kover line-coverage gate at 90 % |
 | Release | R8 minify + resource shrinking, v2/v3 signing from env-injected secrets, signature verification script, SHA256SUMS, `actions/attest-build-provenance` |
@@ -108,10 +108,11 @@ Secrets are referenced by name only - none are stored in the repo:
 │   ├── check-local.sh           # run all CI gates + repo linters locally
 │   ├── decode-keystore.sh       # secret -> keystore file (used by release.yml)
 │   └── verify-release-signature.sh
-├── docs/release-runbook.md      # one-time signing/Play setup and release procedure
+├── docs/
+│   ├── release-runbook.md       # one-time signing/Play setup and release procedure
+│   └── dependabot.example.yml   # copy to .github/ when Actions are enabled
 └── .github/
-    ├── workflows/{ci,release}.yml
-    └── dependabot.yml
+    └── workflows/{ci,release}.yml
 ```
 
 ## Prerequisites
@@ -201,7 +202,7 @@ Full detail is in [docs/release-runbook.md](docs/release-runbook.md). In short:
    `play-console` (add yourself as a required reviewer).
 4. **Add the secrets** from the table above to those environments
    (`base64 -w0 upload.jks` for `ANDROID_KEYSTORE_BASE64`).
-5. **Enable Actions** for the repo, then push a tag: `git tag v1.0.0 && git push origin v1.0.0`.
+5. **Enable Actions** for the repo (and copy `docs/dependabot.example.yml` to `.github/dependabot.yml`), then push a tag: `git tag v1.0.0 && git push origin v1.0.0`.
    Download the `rentwise-release-1.0.0` artifact and check `SHA256SUMS` and
    `gh attestation verify app-release.aab -R shubhamkhedkar/android-compose-gha-release-pipeline`.
 6. **Play upload** (only when ready): create a service account with release-manager access in Play Console,

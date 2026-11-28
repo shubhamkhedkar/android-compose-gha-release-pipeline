@@ -1,4 +1,7 @@
 ---
+# Ready-to-use Dependabot config. Kept out of .github/ on purpose: Dependabot
+# version updates run as GitHub Actions jobs, and Actions are disabled on this
+# repository. Copy to .github/dependabot.yml once Actions are switched on.
 version: 2
 updates:
   - package-ecosystem: gradle

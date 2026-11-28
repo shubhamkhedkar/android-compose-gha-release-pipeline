@@ -77,7 +77,7 @@ android {
         abortOnError = true
         warningsAsErrors = true
         checkDependencies = true
-        // Version freshness is handled by Dependabot PRs, not by failing builds.
+        // Version freshness is handled by Dependabot PRs (docs/dependabot.example.yml), not by failing builds.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
     }
 
